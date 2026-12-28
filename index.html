@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pavel Kolarov | Home</title>
+  <meta name="description" content="Pavel Kolarov - Systems Engineer. Engineering, creativity and independent products, explored through Veo." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+  <link rel="icon" href="assets/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#081522" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Preload the heavy module graph up front so first load is fast and the
+       intro plays smoothly (the CDN Three build is the big one). -->
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin />
+  <link rel="modulepreload" href="./veo.js" />
+  <link rel="modulepreload" href="./environment.js" />
+  <link rel="modulepreload" href="./app.js" />
+  <noscript><style>.veo-preload{display:none !important}</style></noscript>
+
+  <!-- Three.js is loaded as an ES module from a pinned CDN build; no build step required. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+
+<body class="veo-route-home">
+  <!-- Branded splash: held up until modules, fonts, images and shaders are
+       ready, so the first impression (and the intro) is smooth. -->
+  <div class="veo-preload" id="veo-preload" aria-hidden="true">
+    <div class="veo-preload__inner">
+      <img class="veo-preload__fish" src="assets/favicon.svg" alt="" width="88" height="88" />
+      <span class="veo-preload__name">PAVEL&nbsp;KOLAROV</span>
+      <span class="veo-preload__bar"><i></i></span>
+    </div>
+  </div>
+
+  <!-- Single persistent 3D canvas. It is transparent and sits above the
+       content layer; Veo is drawn on it in the hero position (home) or the
+       dock corner (content pages), carrying between routes without a reload. -->
+  <div class="veo-stage" id="veo-stage" aria-hidden="true"></div>
+
+  <!-- Cinematic grade: a soft vignette + faint grain for a premium, filmic finish. -->
+  <div class="veo-grade" aria-hidden="true"></div>
+
+  <!-- Routed content (shown on content routes, scrollable, over the atrium).
+       Projects itself is a radial hub; each project opens an in-site detail
+       page here (same animated transition + static backdrop as the others). -->
+  <main class="veo-content" id="veo-content" hidden>
+
+    <!-- PROJECT DETAIL - Stickers Studio -->
+    <section class="veo-page" data-route="proj-stickers" hidden aria-label="Stickers Studio">
+      <a class="veo-detail__back" href="#/projects">← All projects</a>
+      <header class="veo-page__head">
+        <img class="veo-detail__logo" src="assets/projects/logo-stickers.png" alt="Stickers Studio logo" />
+        <span class="veo-page__eyebrow">Project · Design venture</span>
+        <h1 class="veo-page__title">Stickers Studio</h1>
+        <p class="veo-page__lead">Custom vinyl graphics and large-format wall art, from artwork through to the cutter.</p>
+      </header>
+      <div class="veo-detail">
+        <div class="veo-detail__media"><img src="assets/projects/stickers-studio.png" alt="Stickers Studio website" loading="lazy" /></div>
+        <div class="veo-detail__body">
+          <div class="veo-detail__tags"><span>Design venture</span><span>Vinyl</span><span>Wall art</span><span>Custom artwork</span></div>
+          <p>An independent design and customization venture. I take a job from the first idea all the way to the cutter: custom vinyl graphics and large-format wall art, designed and produced to order.</p>
+          <p>It covers the full pipeline: artwork preparation, material and colour choices, cutting and weeding, and finishing, so every piece comes out production-ready and consistent.</p>
+          <a class="veo-detail__cta" href="https://stickers.studio" target="_blank" rel="noopener noreferrer">Visit stickers.studio ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT DETAIL - Personal Website -->
+    <section class="veo-page" data-route="proj-personal" hidden aria-label="Personal Website">
+      <a class="veo-detail__back" href="#/projects">← All projects</a>
+      <header class="veo-page__head">
+        <img class="veo-detail__logo" src="assets/projects/logo-personal.svg" alt="pavelkolarov.net logo" />
+        <span class="veo-page__eyebrow">Project · 3D · WebGL</span>
+        <h1 class="veo-page__title">Personal Website</h1>
+        <p class="veo-page__lead">This very site: an interactive 3D experience with a custom character and radial navigation.</p>
+      </header>
+      <div class="veo-detail">
+        <div class="veo-detail__media"><img src="assets/projects/personal-website.png" alt="pavelkolarov.net 3D experience" loading="lazy" /></div>
+        <div class="veo-detail__body">
+          <div class="veo-detail__tags"><span>Three.js</span><span>WebGL</span><span>Interaction design</span></div>
+          <p>An independently designed experience built from scratch: a procedural 3D character (Veo), a persistent companion that carries between pages, radial navigation and a hand-built underwater world.</p>
+          <p>You are looking at it right now. Veo swam you here. The whole thing is a no-build static site, so it stays fast and simple to host.</p>
+          <a class="veo-detail__cta" href="https://github.com/PaulK2/pavel-kolarov" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO - about Pavel as a person/professional -->
+    <section class="veo-page" data-route="portfolio" hidden aria-label="Portfolio">
+      <header class="veo-page__head">
+        <span class="veo-page__eyebrow">Who is my friend</span>
+        <h1 class="veo-page__title">Portfolio</h1>
+      </header>
+
+      <div class="veo-folio">
+        <article class="veo-folio__panel veo-folio__about">
+          <span class="veo-folio__no">01 - About</span>
+          <p>
+            Pavel is an <strong>engineer</strong> who turns complex technical problems into clear,
+            structured solutions. He works across <strong>software</strong>, <strong>enterprise
+            infrastructure</strong> and <strong>technical operations</strong>, and picks up new
+            tools and domains quickly.
+          </p>
+          <p>Analytical and methodical, he is comfortable owning a problem end to end - investigating, documenting and seeing it through with the right people.</p>
+        </article>
+
+        <article class="veo-folio__panel">
+          <span class="veo-folio__no">02 - Capabilities</span>
+          <div class="veo-folio__caps">
+            <div><h3>Engineering &amp; Analysis</h3><p>Analytical problem solving · Root-cause analysis · Technical documentation · Design reviews · Risk management · Agile / Scrum</p></div>
+            <div><h3>Software</h3><p>C · C++ · JavaScript · HTML / CSS · Git / GitHub <span class="veo-folio__muted">(Java &amp; Python at a basic, side-project level)</span></p></div>
+            <div><h3>Enterprise &amp; Technical Operations</h3><p>Enterprise server hardware · Hardware diagnostics · Root-cause analysis · System logs · Active Directory · Networking fundamentals · Troubleshooting</p></div>
+            <div><h3>Tools</h3><p>Jira · Confluence · ServiceNow · SAP ERP · Microsoft 365 · Microsoft Visio · Git / GitHub</p></div>
+            <div><h3>Technical Documentation</h3><p>codeBeamer · Jama · IBM DOORS · Version management</p></div>
+          </div>
+        </article>
+
+        <div class="veo-folio__row">
+          <article class="veo-folio__panel">
+            <span class="veo-folio__no">03 - Education</span>
+            <div class="veo-folio__edu">
+              <h3>BSc Computer Engineering <span class="veo-folio__muted">· part-completed</span></h3>
+              <p>Technical University of Berlin · 2019 - 2023</p>
+            </div>
+            <div class="veo-folio__edu">
+              <h3>Systems Engineering Trainee Programme</h3>
+              <p>Robert Bosch · 2022 · six-month programme</p>
+            </div>
+          </article>
+
+          <article class="veo-folio__panel">
+            <span class="veo-folio__no">04 - Certifications</span>
+            <ul class="veo-folio__list">
+              <li>Cybersecurity Basics</li>
+              <li>Applied Computer Science Principles</li>
+              <li>Technical English for Electrical Engineering</li>
+              <li>DSD II - German Language Diploma</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="veo-folio__row">
+          <article class="veo-folio__panel">
+            <span class="veo-folio__no">05 - Languages</span>
+            <div class="veo-folio__langs">
+              <span><strong>Bulgarian</strong> Native</span>
+              <span><strong>English</strong> C1</span>
+              <span><strong>German</strong> C1</span>
+              <span><strong>Russian</strong> B2</span>
+            </div>
+          </article>
+
+          <article class="veo-folio__panel">
+            <span class="veo-folio__no">06 - Interests</span>
+            <div class="veo-folio__tags">
+              <span>Space Systems</span><span>Embedded Systems</span><span>Automotive Systems</span>
+              <span>Enterprise Infrastructure</span><span>Technical Operations</span><span>Gaming Industry</span>
+            </div>
+            <p class="veo-folio__muted">Areas Pavel follows and wants to work in - not claimed professional experience.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="veo-page" data-route="experience" hidden aria-label="Experience">
+      <header class="veo-page__head">
+        <span class="veo-page__eyebrow">Career</span>
+        <h1 class="veo-page__title">Experience</h1>
+        <p class="veo-page__lead">Engineering and technical operations.</p>
+      </header>
+      <ol class="veo-xp">
+        <li>
+          <span class="veo-xp__when">June 2025 - October 2026</span>
+          <a class="veo-xp__logo" href="https://www.a1.group" target="_blank" rel="noopener noreferrer" aria-label="Telekom Austria Group website"><img src="assets/logos/a1.png" alt="A1 / Telekom Austria Group logo" loading="lazy" /></a>
+          <div><strong>Technical Delivery Specialist</strong> · Telekom Austria Group</div>
+        </li>
+        <li>
+          <span class="veo-xp__when">November 2024 - May 2025</span>
+          <a class="veo-xp__logo veo-xp__logo--hpe" href="https://www.hpe.com" target="_blank" rel="noopener noreferrer" aria-label="Hewlett Packard Enterprise website"><img src="assets/logos/hpe.png" alt="Hewlett Packard Enterprise logo" loading="lazy" /></a>
+          <div><strong>Compute Hardware Operations Engineer</strong> · Hewlett Packard Enterprise</div>
+        </li>
+        <li>
+          <span class="veo-xp__when">September 2022 - October 2024</span>
+          <a class="veo-xp__logo" href="https://www.bosch.com" target="_blank" rel="noopener noreferrer" aria-label="Robert Bosch website"><img src="assets/logos/bosch.png" alt="Robert Bosch logo" loading="lazy" /></a>
+          <div><strong>System Engineer</strong> · Robert Bosch</div>
+        </li>
+        <li>
+          <span class="veo-xp__when">October 2021 - March 2022</span>
+          <a class="veo-xp__logo" href="https://www.hcltech.com" target="_blank" rel="noopener noreferrer" aria-label="HCL Technologies website"><img src="assets/logos/hcl.png" alt="HCL Technologies logo" loading="lazy" /></a>
+          <div><strong>Enterprise IT Support Analyst</strong> · C3i / HCL Technologies</div>
+        </li>
+        <li>
+          <span class="veo-xp__when">January 2021 - September 2021</span>
+          <a class="veo-xp__logo" href="https://blinkforhome.com" target="_blank" rel="noopener noreferrer" aria-label="Blink website"><img src="assets/logos/amazon-blink.png" alt="Blink / Amazon logo" loading="lazy" /></a>
+          <div><strong>Technical Support Specialist</strong> · Blink Home / Amazon</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="veo-page" data-route="contact" hidden aria-label="Contact">
+      <header class="veo-page__head">
+        <span class="veo-page__eyebrow">Say hello</span>
+        <h1 class="veo-page__title">Contact</h1>
+        <p class="veo-page__lead">Open to new opportunities. The quickest way to reach me:</p>
+      </header>
+      <div class="veo-contact">
+        <a href="mailto:pavel_kolarov@yahoo.com">✉ pavel_kolarov@yahoo.com</a>
+        <a href="https://www.linkedin.com/in/pavelkolarov/" target="_blank" rel="noopener noreferrer">in · LinkedIn ↗</a>
+        <a href="https://github.com/PaulK2" target="_blank" rel="noopener noreferrer">⌥ GitHub ↗</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle branding only - no navigation lives in the header. -->
+  <header class="veo-brand">
+    <h1 class="veo-brand__name">PAVEL&nbsp;KOLAROV</h1>
+  </header>
+
+  <!-- Radial navigation (home only). Real links so routing works without WebGL.
+       Each node is a premium glass "coin" with a line icon set inside it. -->
+  <nav class="veo-nav" id="veo-nav" aria-label="Primary navigation">
+    <a class="veo-nav__item veo-nav__item--projects" href="#/projects" data-veo-dir="up-left" data-route="projects">
+      <span class="veo-nav__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 21 8l-9 5-9-5 9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/>
+        </svg>
+      </span>
+      <span class="veo-nav__label">Projects</span>
+    </a>
+    <a class="veo-nav__item veo-nav__item--portfolio" href="#/portfolio" data-veo-dir="up-right" data-route="portfolio">
+      <span class="veo-nav__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.7 3.1-6.2 7-6.2s7 2.5 7 6.2"/>
+        </svg>
+      </span>
+      <span class="veo-nav__label">Portfolio</span>
+    </a>
+    <a class="veo-nav__item veo-nav__item--experience" href="#/experience" data-veo-dir="down-right" data-route="experience">
+      <span class="veo-nav__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="7.5" width="18" height="12" rx="2.3"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 12.6h18"/>
+        </svg>
+      </span>
+      <span class="veo-nav__label">Experience</span>
+    </a>
+    <a class="veo-nav__item veo-nav__item--contact" href="#/contact" data-veo-dir="down-left" data-route="contact">
+      <span class="veo-nav__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5.5" width="18" height="13" rx="2.3"/><path d="m4 7.5 8 5.5 8-5.5"/>
+        </svg>
+      </span>
+      <span class="veo-nav__label">Contact</span>
+    </a>
+  </nav>
+
+  <!-- Projects hub: a second radial navigation (home only in spirit) where every
+       node is one of Pavel's projects. Real links so it works without WebGL. -->
+  <nav class="veo-projnav" id="veo-projnav" aria-label="Projects">
+    <a class="veo-nav__item veo-projnav__item" href="#/projects/stickers" data-proj="stickers" data-route="proj-stickers">
+      <span class="veo-nav__icon veo-nav__icon--logo" aria-hidden="true">
+        <img class="veo-nav__logo" src="assets/projects/logo-stickers.png" alt="" loading="lazy" />
+      </span>
+      <span class="veo-nav__label">Stickers Studio</span>
+    </a>
+    <a class="veo-nav__item veo-projnav__item" href="#/projects/personal" data-proj="personal" data-route="proj-personal">
+      <span class="veo-nav__icon veo-nav__icon--logo" aria-hidden="true">
+        <img class="veo-nav__logo" src="assets/projects/logo-personal-mark.svg" alt="" loading="lazy" />
+      </span>
+      <span class="veo-nav__label">Personal Website</span>
+    </a>
+  </nav>
+
+  <!-- Hub caption (projects route only). Return control = clicking Veo himself. -->
+  <div class="veo-hub" id="veo-hub" aria-hidden="true" hidden>
+    <span class="veo-hub__eyebrow">Selected work</span>
+    <h2 class="veo-hub__title">Projects</h2>
+  </div>
+
+  <!-- Veo's dock - persistent companion on content routes (spec §7).
+       No "Return Home" button: docked Veo himself is the return control. -->
+  <div class="veo-dock" id="veo-dock" hidden>
+    <time class="veo-dock__clock" id="veo-dock-clock" aria-label="Local time">--:--</time>
+  </div>
+  <!-- Invisible, accessible control over docked Veo: click/Enter returns home. -->
+  <button class="veo-home-hit" id="veo-home-hit" type="button" aria-label="Return to home" hidden></button>
+
+  <!-- Veo's speech bubble (one at a time). -->
+  <div class="veo-speech" id="veo-speech" role="status" aria-live="polite" hidden><span class="veo-speech__text" id="veo-speech-text"></span></div>
+
+  <!-- Decorative game-startup status detail (home only, very low contrast). -->
+  <div class="veo-status" id="veo-status" aria-hidden="true">
+    <span>PK / WORLD 01</span>
+    <span class="veo-status__state">VEO ONLINE</span>
+    <span class="veo-status__clock" id="veo-status-clock">--:--</span>
+  </div>
+
+  <!-- Unobtrusive skip-intro control (home only). -->
+  <button class="veo-skip" id="veo-skip" type="button">Skip intro</button>
+
+  <noscript>
+    <div class="veo-fallback-note">This experience uses JavaScript. Use the navigation links to explore.</div>
+  </noscript>
+
+  <footer class="veo-footer">
+    <span>© <span class="veo-year"></span> Pavel Kolarov</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
